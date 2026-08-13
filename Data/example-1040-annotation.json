@@ -1,0 +1,216 @@
+{
+  "formId": "f1040",
+  "formName": "U.S. Individual Income Tax Return",
+  "taxYear": 2025,
+  "revision": "2025.1",
+  "units": "pt",
+  "coordinateOrigin": "top-left",
+  "sourceDocument": {
+    "type": "pdf",
+    "checksum": "sha256:9f2c1e8a...redacted",
+    "pageCount": 2
+  },
+
+  "formulas": {
+    "totalWages": {
+      "description": "Line 1a: sum of every taxpayer's wage entries.",
+      "expression": "sum($.taxpayers[*].income.wages[*].amount)"
+    }
+  },
+
+  "pages": [
+    {
+      "pageNumber": 1,
+      "width": 612,
+      "height": 792,
+      "fields": [
+        {
+          "id": "f1040.primary.firstName",
+          "label": "Primary Taxpayer First Name",
+          "type": "text",
+          "position": { "x": 50, "y": 93, "width": 200, "height": 14, "anchor": "top-left" },
+          "style": { "font": "Helvetica", "fontSize": 10, "align": "left" },
+          "dataBinding": { "path": "$.taxpayers[?(@.role=='primary')].firstName" }
+        },
+        {
+          "id": "f1040.primary.lastName",
+          "label": "Primary Taxpayer Last Name",
+          "type": "text",
+          "position": { "x": 255, "y": 93, "width": 200, "height": 14, "anchor": "top-left" },
+          "style": { "font": "Helvetica", "fontSize": 10, "align": "left" },
+          "dataBinding": { "path": "$.taxpayers[?(@.role=='primary')].lastName" }
+        },
+        {
+          "id": "f1040.spouse.firstName",
+          "label": "Spouse First Name",
+          "type": "text",
+          "position": { "x": 50, "y": 118, "width": 200, "height": 14, "anchor": "top-left" },
+          "style": { "font": "Helvetica", "fontSize": 10, "align": "left" },
+          "dataBinding": { "path": "$.taxpayers[?(@.role=='spouse')].firstName" },
+          "visibility": { "path": "$.filingStatus", "equals": "marriedFilingJointly" }
+        },
+        {
+          "id": "f1040.spouse.lastName",
+          "label": "Spouse Last Name",
+          "type": "text",
+          "position": { "x": 255, "y": 118, "width": 200, "height": 14, "anchor": "top-left" },
+          "style": { "font": "Helvetica", "fontSize": 10, "align": "left" },
+          "dataBinding": { "path": "$.taxpayers[?(@.role=='spouse')].lastName" },
+          "visibility": { "path": "$.filingStatus", "equals": "marriedFilingJointly" }
+        },
+        {
+          "id": "f1040.address.street",
+          "label": "Home Address Street",
+          "type": "text",
+          "position": { "x": 50, "y": 145, "width": 340, "height": 14, "anchor": "top-left" },
+          "style": { "font": "Helvetica", "fontSize": 10, "align": "left" },
+          "dataBinding": { "path": "$.address.street" }
+        },
+        {
+          "id": "f1040.address.city",
+          "label": "City, town, or post office",
+          "type": "text",
+          "position": { "x": 50, "y": 167, "width": 220, "height": 14, "anchor": "top-left" },
+          "style": { "font": "Helvetica", "fontSize": 10, "align": "left" },
+          "dataBinding": { "path": "$.address.city" }
+        },
+        {
+          "id": "f1040.address.state",
+          "label": "State Code",
+          "type": "text",
+          "position": { "x": 350, "y": 167, "width": 30, "height": 14, "anchor": "top-left" },
+          "style": { "font": "Helvetica", "fontSize": 10, "align": "left" },
+          "dataBinding": { "path": "$.address.state" }
+        },
+        {
+          "id": "f1040.address.zip",
+          "label": "ZIP Code",
+          "type": "text",
+          "position": { "x": 400, "y": 167, "width": 60, "height": 14, "anchor": "top-left" },
+          "style": { "font": "Helvetica", "fontSize": 10, "align": "left" },
+          "dataBinding": { "path": "$.address.zipCode" }
+        },
+        {
+          "id": "f1040.filingStatus.mfj",
+          "label": "Filing status checkbox - Married filing jointly",
+          "type": "checkbox",
+          "position": { "x": 100, "y": 216, "width": 9, "height": 9, "anchor": "top-left" },
+          "checkboxMark": "X",
+          "dataBinding": { "path": "$.filingStatus", "aggregation": "none" },
+          "visibility": { "path": "$.filingStatus", "equals": "marriedFilingJointly" }
+        },
+        {
+          "id": "f1040.line1a.wages",
+          "label": "Line 1a - Wages from Form(s) W-2, box 1",
+          "type": "currency",
+          "position": { "x": 475, "y": 450, "width": 96, "height": 14, "anchor": "top-left" },
+          "style": { "font": "Helvetica", "fontSize": 10, "align": "right", "overflow": "shrink-to-fit", "minFontSize": 7 },
+          "numberFormat": { "decimalPlaces": 0, "thousandsSeparator": true, "negativeStyle": "parentheses", "currencySymbol": false },
+          "dataBinding": { "formula": "totalWages" }
+        },
+        {
+          "id": "f1040.line2b.taxableInterest",
+          "label": "Line 2b - Taxable interest",
+          "type": "currency",
+          "position": { "x": 475, "y": 570, "width": 96, "height": 14, "anchor": "top-left" },
+          "style": { "align": "right" },
+          "numberFormat": { "decimalPlaces": 0 },
+          "dataBinding": { "path": "$.taxpayers[*].income.interest[*].amount", "aggregation": "sum", "default": 0 }
+        },
+        {
+          "id": "f1040.primary.ssn",
+          "label": "Primary taxpayer SSN, printed one digit per box",
+          "type": "segmented",
+          "position": { "x": 475, "y": 95, "width": 118, "height": 16, "anchor": "top-left" },
+          "style": { "font": "Helvetica", "fontSize": 11, "align": "center" },
+          "dataBinding": { "path": "$.taxpayers[?(@.role=='primary')].ssn" },
+          "segments": [
+            { "position": { "x": 475, "y": 95, "width": 10, "height": 14 }, "charIndex": 0 },
+            { "position": { "x": 486, "y": 95, "width": 10, "height": 14 }, "charIndex": 1 },
+            { "position": { "x": 497, "y": 95, "width": 10, "height": 14 }, "charIndex": 2 },
+            { "position": { "x": 508, "y": 95, "width": 10, "height": 14 }, "charIndex": 3 },
+            { "position": { "x": 522, "y": 95, "width": 10, "height": 14 }, "charIndex": 4 },
+            { "position": { "x": 533, "y": 95, "width": 10, "height": 14 }, "charIndex": 5 },
+            { "position": { "x": 544, "y": 95, "width": 10, "height": 14 }, "charIndex": 6 },
+            { "position": { "x": 555, "y": 95, "width": 10, "height": 14 }, "charIndex": 7 },
+            { "position": { "x": 566, "y": 95, "width": 10, "height": 14 }, "charIndex": 8 }
+          ]
+        }
+      ],
+      "repeatingGroups": [
+        {
+          "id": "f1040.dependents",
+          "arrayPath": "$.dependents",
+          "rowHeight": 0,
+          "columnWidth": 110,
+          "maxRows": 4,
+          "overflow": "attach-statement",
+          "rowTemplate": {
+            "fields": [
+              {
+                "id": "f1040.dependents.name",
+                "type": "text",
+                "position": { "x": 160, "y": 310, "width": 100, "height": 12, "anchor": "top-left" },
+                "dataBinding": { "path": "@.firstName" }
+              },
+              {
+                "id": "f1040.dependents.lastName",
+                "type": "text",
+                "position": { "x": 160, "y": 322, "width": 100, "height": 12, "anchor": "top-left" },
+                "dataBinding": { "path": "@.lastName" }
+              },
+              {
+                "id": "f1040.dependents.ssn",
+                "type": "text",
+                "position": { "x": 120, "y": 334, "width": 100, "height": 12, "anchor": "top-left" },
+                "style": { "align": "center" },
+                "dataBinding": { "path": "@.ssn" }
+              },
+              {
+                "id": "f1040.dependents.ctcCheckbox",
+                "type": "checkbox",
+                "position": { "x": 150, "y": 403, "width": 9, "height": 9, "anchor": "top-left" },
+                "dataBinding": { "path": "@.qualifiesForCtc" }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "width": 612,
+      "height": 792,
+      "fields": [
+       {
+          "id": "f1040.refund.routingNumber",
+          "label": "Line 35b - Routing number (9 digits)",
+          "type": "segmented",
+          "position": { "x": 186, "y": 501, "width": 115, "height": 14, "anchor": "top-left" },
+          "style": { "font": "Helvetica", "fontSize": 10, "align": "center" },
+          "dataBinding": { "path": "$.refund.routingNumber" },
+          "visibility": { "path": "$.refund.directDeposit", "equals": true },
+          "segments": [
+            { "position": { "x": 186, "y": 501, "width": 11, "height": 14 }, "charIndex": 0 },
+            { "position": { "x": 200, "y": 501, "width": 11, "height": 14 }, "charIndex": 1 },
+            { "position": { "x": 214, "y": 501, "width": 11, "height": 14 }, "charIndex": 2 },
+            { "position": { "x": 228, "y": 501, "width": 11, "height": 14 }, "charIndex": 3 },
+            { "position": { "x": 242, "y": 501, "width": 11, "height": 14 }, "charIndex": 4 },
+            { "position": { "x": 256, "y": 501, "width": 11, "height": 14 }, "charIndex": 5 },
+            { "position": { "x": 270, "y": 501, "width": 11, "height": 14 }, "charIndex": 6 },
+            { "position": { "x": 282, "y": 501, "width": 11, "height": 14 }, "charIndex": 7 },
+            { "position": { "x": 294, "y": 501, "width": 11, "height": 14 }, "charIndex": 8 }
+          ]
+        },
+        {
+          "id": "f1040.signature.date",
+          "label": "Date signed (primary taxpayer)",
+          "type": "date",
+          "position": { "x": 274, "y": 652, "width": 80, "height": 14, "anchor": "top-left" },
+          "dateFormat": { "pattern": "MM/DD/YYYY" },
+          "dataBinding": { "path": "$.signedDate" }
+        }
+      ]
+    }
+  ]
+}

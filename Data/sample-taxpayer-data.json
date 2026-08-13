@@ -1,0 +1,71 @@
+{
+  "filingStatus": "marriedFilingJointly",
+  "digitalAssets": false,
+  "address": {
+    "street": "100 Innovation Way",
+    "apt": "Apt 4B",
+    "city": "Austin",
+    "state": "TX",
+    "zipCode": "78701"
+  },
+  "taxpayers": [
+    {
+      "role": "primary",
+      "firstName": "Jordan",
+      "lastName": "Rivera",
+      "ssn": "123456789",
+      "income": {
+        "wages": [
+          { "employer": "Acme Corp", "amount": 82150.00 },
+          { "employer": "Contoso LLC", "amount": 4200.00 }
+        ],
+        "interest": [
+          { "payer": "First National Bank", "amount": 312.45 },
+          { "payer": "Second Savings", "amount": 125.00 }
+        ]
+      }
+    },
+    {
+      "role": "spouse",
+      "firstName": "Sam",
+      "lastName": "Rivera",
+      "ssn": "987654321",
+      "income": {
+        "wages": [
+          { "employer": "Globex Inc", "amount": 61000.00 }
+        ],
+        "interest": []
+      }
+    }
+  ],
+  "dependents": [
+    { 
+      "firstName": "Alex", 
+      "lastName": "Rivera", 
+      "ssn": "111223333", 
+      "relationship": "Daughter", 
+      "qualifiesForCtc": true,
+      "qualifiesForOdc": false
+    },
+    { 
+      "firstName": "Casey", 
+      "lastName": "Rivera", 
+      "ssn": "444556666", 
+      "relationship": "Son", 
+      "qualifiesForCtc": false,
+      "qualifiesForOdc": true
+    }
+  ],
+  "refund": {
+    "directDeposit": true,
+    "accountType": "checking",
+    "routingNumber": "021000021",
+    "accountNumber": "0001234567",
+    "amount": 1250.00
+  },
+  "taxComputation": {
+    "taxAmount": 18420.00
+  },
+  "totalTax": 18420.00,
+  "signedDate": "2026-04-12"
+}

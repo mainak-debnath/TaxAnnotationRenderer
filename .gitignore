@@ -1,0 +1,56 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# VS Code
+.vscode/
+
+# NuGet
+packages/
+*.nupkg
+*.snupkg
+
+# Test results
+TestResults/
+*.trx
+coverage/
+coverage.opencover.xml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Generated PDFs
+# Ignore generated/output PDFs, but keep source PDFs
+output/
+outputs/
+generated/
+*.debug.pdf
+*.annotated.pdf
+
+# Temporary/debug files
+*.tmp
+*.temp
+
+# Secrets / local configuration
+.env
+.env.*
+secrets.json
+appsettings.Local.json
+
+# User-specific local data
+.local/
